@@ -13,6 +13,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.koltfisher.onsitetoolkit.ui.navigation.AppScreen
+import com.koltfisher.onsitetoolkit.ui.screens.CalculatorScreen
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -41,10 +42,25 @@ fun OnSiteToolkitApp() {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding),
-            contentAlignment = Alignment.Center
+                .padding(innerPadding)
         ) {
-            Text("Current Screen: ${currentScreen.label}")
+            when (currentScreen) {
+                AppScreen.Calculator -> CalculatorScreen()
+
+                AppScreen.Ports -> Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text("Ports screen coming next")
+                }
+
+                AppScreen.Checklists -> Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text("Checklists screen coming next")
+                }
+            }
         }
     }
 }
