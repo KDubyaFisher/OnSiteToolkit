@@ -14,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.koltfisher.onsitetoolkit.ui.navigation.AppScreen
 import com.koltfisher.onsitetoolkit.ui.screens.CalculatorScreen
+import com.koltfisher.onsitetoolkit.ui.screens.PortsScreen
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -47,12 +48,7 @@ fun OnSiteToolkitApp() {
             when (currentScreen) {
                 AppScreen.Calculator -> CalculatorScreen()
 
-                AppScreen.Ports -> Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text("Ports screen coming next")
-                }
+                AppScreen.Ports -> PortsScreen()
 
                 AppScreen.Checklists -> Box(
                     modifier = Modifier.fillMaxSize(),
