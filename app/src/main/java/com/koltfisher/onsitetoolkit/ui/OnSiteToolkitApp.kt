@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import com.koltfisher.onsitetoolkit.ui.navigation.AppScreen
 import com.koltfisher.onsitetoolkit.ui.screens.CalculatorScreen
 import com.koltfisher.onsitetoolkit.ui.screens.PortsScreen
+import com.koltfisher.onsitetoolkit.ui.screens.ChecklistsScreen
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -50,12 +51,7 @@ fun OnSiteToolkitApp() {
 
                 AppScreen.Ports -> PortsScreen()
 
-                AppScreen.Checklists -> Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text("Checklists screen coming next")
-                }
+                AppScreen.Checklists -> ChecklistsScreen()
             }
         }
     }
