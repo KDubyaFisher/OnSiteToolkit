@@ -30,17 +30,16 @@ fun ChecklistsScreen() {
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            Text(
-                text = "Troubleshooting Checklists",
-                style = MaterialTheme.typography.headlineSmall
-            )
-        }
-
-        item {
-            Text(
-                text = "Step-by-step troubleshooting references for common onsite issues",
-                style = MaterialTheme.typography.bodyMedium
-            )
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    text = "Troubleshooting Checklists",
+                    style = MaterialTheme.typography.headlineSmall
+                )
+                Text(
+                    text = "Step-by-step troubleshooting references for common onsite issues",
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
         }
 
         items(troubleshootingChecklists) { checklist ->

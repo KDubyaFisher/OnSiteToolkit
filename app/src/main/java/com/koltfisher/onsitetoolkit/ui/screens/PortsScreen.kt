@@ -56,11 +56,18 @@ fun PortsScreen() {
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        LazyColumn(
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            items(filteredPorts) { portInfo ->
-                PortCard(portInfo)
+        if (filteredPorts.isEmpty()) {
+            Text(
+                text = "No matching ports found.",
+                style = MaterialTheme.typography.bodyMedium
+            )
+        } else {
+            LazyColumn(
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(filteredPorts) { portInfo ->
+                    PortCard(portInfo)
+                }
             }
         }
     }
