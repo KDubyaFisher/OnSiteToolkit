@@ -15,11 +15,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.koltfisher.onsitetoolkit.model.SubnetResult
+import com.koltfisher.onsitetoolkit.util.NetworkUtils
 
 @Composable
 fun CalculatorScreen() {
     var ipAddress by remember { mutableStateOf("") }
     var cidrText by remember { mutableStateOf("") }
+    var result by remember { mutableStateOf<SubnetResult?>(null) }
+    var errorMessage by remember { mutableStateOf<String?>(null) }
 
     Column(
         modifier = Modifier
@@ -56,7 +60,18 @@ fun CalculatorScreen() {
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Button(onClick = { }) {
+            Button(
+                onClick = {
+                    try {
+                        val cidr = cidrText.toInt()
+                        result = NetworkUtils.calculateSubnet(ipAddress.trim(), cidr)
+                        errorMessage = null
+                    } catch (e: Exception) {
+                        result = null
+                        errorMessage = e.message ?: "Invalid input."
+                    }
+                }
+            ) {
                 Text("Calculate")
             }
 
@@ -64,25 +79,47 @@ fun CalculatorScreen() {
                 onClick = {
                     ipAddress = ""
                     cidrText = ""
+                    result = null
+                    errorMessage = null
                 }
             ) {
                 Text("Clear")
             }
         }
 
-        Card(
-            modifier = Modifier.fillMaxWidth()
+        errorMessage?.let {
+            Text(
+                text = it,
+                color = MaterialTheme.colorScheme.error
+            )
+        }
+
+        result?.let {
+            ResultCard(it)
+        }
+    }
+}
+
+@Composable
+private fun ResultCard(result: SubnetResult) {
+    Card(
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            Column(
-                modifier = Modifier.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Text(
-                    text = "Results",
-                    style = MaterialTheme.typography.titleMedium
-                )
-                Text("Results will appear here")
-            }
+            Text(
+                text = "Results",
+                style = MaterialTheme.typography.titleMedium
+            )
+            Text("Subnet Mask: ${result.subnetMask}")
+            Text("Network Address: ${result.networkAddress}")
+            Text("Broadcast Address: ${result.broadcastAddress}")
+            Text("First Usable: ${result.firstUsable}")
+            Text("Last Usable: ${result.lastUsable}")
+            Text("Total Addresses: ${result.totalHosts}")
+            Text("Usable Hosts: ${result.usableHosts}")
         }
     }
 }
