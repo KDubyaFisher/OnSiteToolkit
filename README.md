@@ -69,7 +69,6 @@ This project was built to create something practical, relevant, and easy to demo
 - Save favorite ports
 - Persist checklist progress
 - Add more troubleshooting categories
-- Add launcher icon polish
 - Improve adaptive layouts for more screen sizes
 
 ## Repository Structure
@@ -84,6 +83,6 @@ app/src/main/java/com/koltfisher/onsitetoolkit
 └── util
 ```
 
-# Author
+## Author
 
-## Kolton Fisher
+Kolton Fisher
